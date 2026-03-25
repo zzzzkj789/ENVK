@@ -1,0 +1,5 @@
+## Code Modifications for Improving Temperature Measurement Sensitivity and Fixing PTC Delay Switch Issues
+## Change TEMP_HYSTERESIS=0.5 to 0.1
+## Change TEMP_CHECK_INTERVAL = 5000 to 1000
+## Modify delay(1000) to 200 in the main loop (loop)
+## The power setting feature is not mature yet, so comment out all relevant calls/invocations

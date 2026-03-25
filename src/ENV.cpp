@@ -11,7 +11,7 @@ bool needUpdate = false;
 bool ptcState = false;
 
 float setTemperature = 25;
-const float TEMP_HYSTERESIS = 0.5;  
+const float TEMP_HYSTERESIS = 0.1;  
 const float TEMP_STEP = 5;   // 设定温度与温度回差温度参数定义
 const int SW_UP_PIN = 37;     // 滑轮向上引脚
 const int SW_DOWN_PIN = 39;   // 滑轮向下引脚
@@ -25,55 +25,55 @@ bool lastDownState = false;// 滑轮状态记录
 unsigned long lastSleepTime = 0;
 const unsigned long SLEEP_INTERVAL = 6 * 60 * 60 * 1000; // 定时休眠参数 6小时（毫秒）
 unsigned long lastTempCheckTime = 0;
-const unsigned long TEMP_CHECK_INTERVAL = 5000; // 温度控制检查
+const unsigned long TEMP_CHECK_INTERVAL = 1000; // 温度控制检查
 
-float batteryVoltage = 0.0;
-int batteryPercentage = 0;//电池显示参数
+// float batteryVoltage = 0.0;
+// int batteryPercentage = 0;//电池显示参数
 
 const int BAT_ADC_PIN = 36;
 const float MAX_BATTERY_VOLTAGE = 4.2;
 const float MIN_BATTERY_VOLTAGE = 3.0;//定义电池电压引脚
 
-void measureBattery()
-{
-    int adcValue = analogRead(BAT_ADC_PIN);
+// void measureBattery()
+// {
+//     int adcValue = analogRead(BAT_ADC_PIN);
 
-    //ADC转电量百分比
-    Serial.print("BAT ADC: ");
-    Serial.println(adcValue);//ADC串口输出
+//     //ADC转电量百分比
+//     Serial.print("BAT ADC: ");
+//     Serial.println(adcValue);//ADC串口输出
 
-if (adcValue < 50)
-{
-    batteryPercentage = 0;
-} 
-else if (adcValue < 300) 
-{ 
-    batteryPercentage = map(adcValue, 50, 300, 1, 10);
-} 
-else if (adcValue < 1000)
-{
-    batteryPercentage = map(adcValue, 300, 1000, 10, 50);
-} 
-else if (adcValue < 2000) 
-{
-    batteryPercentage = map(adcValue, 1000, 2000, 50, 90);
-} 
-else 
-{
-     batteryPercentage = map(adcValue, 2000, 2500, 90, 100);
-} //分别对应电量显示
+// if (adcValue < 50)
+// {
+//     batteryPercentage = 0;
+// } 
+// else if (adcValue < 300) 
+// { 
+//     batteryPercentage = map(adcValue, 50, 300, 1, 10);
+// } 
+// else if (adcValue < 1000)
+// {
+//     batteryPercentage = map(adcValue, 300, 1000, 10, 50);
+// } 
+// else if (adcValue < 2000) 
+// {
+//     batteryPercentage = map(adcValue, 1000, 2000, 50, 90);
+// } 
+// else 
+// {
+//      batteryPercentage = map(adcValue, 2000, 2500, 90, 100);
+// } //分别对应电量显示
     
-    batteryPercentage = constrain(batteryPercentage, 0, 100);
+//     batteryPercentage = constrain(batteryPercentage, 0, 100);
 
-    if (adcValue > 100) {
-        batteryPercentage = max(batteryPercentage, 1);
-    }
+//     if (adcValue > 100) {
+//         batteryPercentage = max(batteryPercentage, 1);
+//     }
     
-    Serial.print("Battery: ");
-    Serial.print(batteryPercentage);
-    Serial.println("%");//电量串口输出
+//     Serial.print("Battery: ");
+//     Serial.print(batteryPercentage);
+//     Serial.println("%");//电量串口输出
    
-}
+// }
 
 void updateDisplay()
 {
@@ -82,7 +82,7 @@ void updateDisplay()
     char setTempStr[10];
     char batStr[10];
 
-    measureBattery();//测量电池电量
+    // measureBattery();//测量电池电量
 
     unsigned long awakeTime = millis() - lastSleepTime;
     InkPageSprite.clear();
@@ -94,8 +94,8 @@ void updateDisplay()
         InkPageSprite.drawString(60, 6, "AWAKE");
     }//休眠状态显示
 
-    sprintf(batStr, "%d%%", batteryPercentage);
-    InkPageSprite.drawString(140, 6, batStr);  // 显示电量百分比
+    // sprintf(batStr, "%d%%", batteryPercentage);
+    // InkPageSprite.drawString(140, 6, batStr);  // 显示电量百分比
     
     // pinMode(36,INPUT_PULLUP);
     // bool isCharging = (digitalRead(36) == LOW);
@@ -336,5 +336,5 @@ void loop(void)
         updateDisplay();// 有新数据时更新显示
         needUpdate = false;  // 重置标志
     }
-    delay(1000);//设置延迟
+    delay(200);//设置延迟
 }           
